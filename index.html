@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --calc-bg: #2a2a2a;
+            --btn-gray: #3a3a3a;
+            --btn-blue: #4a4a4a;
+            --btn-orange: #5a5a5a;
+            --text-color: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .calculator {
+            background-color: var(--calc-bg);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #555;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+
+        #display {
+            width: 100%;
+            height: 60px;
+            background-color: #1a1a1a;
+            border: 1px solid #555;
+            color: var(--text-color);
+            text-align: right;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            padding: 10px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #666;
+            background-color: var(--btn-gray);
+            color: var(--text-color);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #4a4a4a;
+        }
+
+        button.operator { background-color: var(--btn-orange); }
+        button.function { background-color: #555; font-size: 0.9rem; }
+        button.equals { 
+            background-color: var(--btn-blue); 
+            grid-column: span 5; 
+        }
+        button.clear { background-color: #d9534f; }
+
+        .history {
+            font-size: 0.8rem;
+            color: #aaa;
+            text-align: right;
+            height: 20px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <div class="history" id="history"></div>
+    <input type="text" id="display" disabled value="0">
+    <div class="buttons">
+        <button class="function" onclick="fn('sin')">sin</button>
+        <button class="function" onclick="fn('cos')">cos</button>
+        <button class="function" onclick="fn('tan')">tan</button>
+        <button class="clear" onclick="clearDisplay()">AC</button>
+        <button onclick="backspace()">⌫</button>
+
+        <button class="function" onclick="fn('log')">log</button>
+        <button class="function" onclick="fn('exp')">exp</button>
+        <button class="function" onclick="fn('sqrt')">√</button>
+        <button onclick="append('(')">(</button>
+        <button onclick="append(')')">)</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="append('*')">×</button>
+        <button class="operator" onclick="append('/')">÷</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="append('-')">-</button>
+        <button onclick="append('0')">0</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button class="operator" onclick="append('+')">+</button>
+        <button onclick="append('.')">.</button>
+
+        <button class="equals" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    let display = document.getElementById('display');
+    let history = document.getElementById('history');
+
+    function append(val) {
+        if (display.value === "0") display.value = val;
+        else display.value += val;
+    }
+
+    function clearDisplay() {
+        display.value = "0";
+        history.innerText = "";
+    }
+
+    function backspace() {
+        display.value = display.value.slice(0, -1);
+        if (display.value === "") display.value = "0";
+    }
+
+    function calculate() {
+        try {
+            history.innerText = display.value;
+            // Using eval with caution (fine for simple calculator logic)
+            display.value = eval(display.value);
+        } catch (e) {
+            display.value = "Error";
+        }
+    }
+
+    function fn(type) {
+        let val = parseFloat(display.value);
+        switch(type) {
+            case 'sin': display.value = Math.sin(val * Math.PI / 180).toFixed(4); break;
+            case 'cos': display.value = Math.cos(val * Math.PI / 180).toFixed(4); break;
+            case 'tan': display.value = Math.tan(val * Math.PI / 180).toFixed(4); break;
+            case 'log': display.value = Math.log10(val).toFixed(4); break;
+            case 'exp': display.value = Math.exp(val).toFixed(4); break;
+            case 'sqrt': display.value = Math.sqrt(val).toFixed(4); break;
+        }
+        history.innerText = type + "(" + val + ")";
+    }
+</script>
+
+</body>
+</html>
